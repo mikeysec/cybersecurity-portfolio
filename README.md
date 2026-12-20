@@ -2,7 +2,7 @@
 
 **Mikey | Aspiring SOC Analyst | Defensive Cybersecurity**
 
-I am developing practical skills in security operations, threat investigation, network analysis and incident response through a virtualized home lab and guided incident simulations. This portfolio emphasizes evidence collection, technical reasoning, documentation and escalation decisions.
+I'm developing practical skills in security operations, threat investigation, network analysis and incident response through a virtualized home lab and guided incident simulations. This portfolio emphasizes evidence collection, technical reasoning, documentation and escalation decisions.
 
 ## Investigation portfolio
 
