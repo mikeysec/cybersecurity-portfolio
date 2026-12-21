@@ -1,24 +1,30 @@
-# Linux authentication log analysis
+# Lab 001 - Linux sudo authentication log analysis
 
-**Status:** 2026-12-19 | Completed guided home lab
+**Date:** December 19, 2026  
+**Type:** Hands-on, guided home lab  
+**Environment:** Kali Linux VM, `sudo`, `journalctl`
 
-## Objective
-Practice defensive investigation and evidence-based security analysis.
+## Goal
+Generate a known unsuccessful authentication followed by successful privileged activity, then correlate the relevant journal events.
 
-## Environment
-Kali Linux VM; journalctl; sudo.
+## Method
+I intentionally entered an incorrect password for `sudo`, then authenticated successfully and ran `sudo whoami`.
 
-## Investigation and findings
-I deliberately entered an incorrect sudo password, then successfully ran `sudo whoami`. I reviewed authentication records with:
+I reviewed authentication-related records using:
 
 ```bash
 sudo journalctl --since '5 minutes ago' --no-pager | grep -Ei 'sudo|authentication failure|incorrect password' | tail -n 20
 ```
 
-The logs recorded a `pam_unix(sudo:auth)` failure at 13:20:27 and a root session associated with `/usr/bin/whoami` at 13:20:39. The terminal was `/dev/pts/0` and `rhost` was empty. I correlated the events with my controlled actions and assessed them as expected local activity.
+## Observed evidence
+- **13:20:27** - `pam_unix(sudo:auth)` reported a failed authentication.
+- **13:20:39** - A subsequent sudo invocation of `/usr/bin/whoami` ran with root privileges, with a root session opening and closing.
+- The records showed a local terminal `/dev/pts/0`; `rhost` was blank.
 
-## Skills demonstrated and lessons learned
-Authentication failure versus successful privilege use; timestamp correlation; contextual validation before escalation.
+I linked these events to **my own controlled actions**, so I classified the sequence as expected local activity, not an intrusion. A blank `rhost` alone would not prove which human initiated the commands.
 
-## Evidence status
-Narrative reconstructed from training records. Original screenshots and raw artifacts have not yet been attached or independently reviewed for publication.
+## Skills practiced
+Linux authentication logging; sudo privilege use; timestamp correlation; reviewing evidence in context before escalating.
+
+## Evidence scope
+This was a benign test on my own Kali VM. Original terminal screenshots were captured during the exercise, but they are not yet uploaded to this GitHub report. No real account compromise is claimed.
