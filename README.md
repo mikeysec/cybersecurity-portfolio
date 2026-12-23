@@ -1,6 +1,6 @@
 # Cybersecurity Portfolio
 
-**Michael ("Mikey") Hamilton | Entry-level security operations | Defensive cybersecurity**
+**Mikey | Entry-level security operations | Defensive cybersecurity**
 
 I am learning security operations through a VMware home lab using Windows and Kali Linux, plus clearly labeled, fictional SOC case studies. This portfolio documents what I actually tested, the evidence I found, how I interpreted it, and what I would investigate next.
 
@@ -21,8 +21,8 @@ These are **not real customer security incidents** and were not performed in a p
 
 | Exercise | Type |
 |---|---|
-| [Suspicious PowerShell activity](05-soc-incident-simulation/README.md) | Fictional SOC training scenario; ongoing |
-| [Account compromise and incident response](case-001-incident-response/README.md) | Fictional SOC training scenario |
+| [Suspicious PowerShell activity](soc-simulations/suspicious-powershell/README.md) | Fictional SOC training scenario; ongoing |
+| [Account compromise and incident response](soc-simulations/account-compromise/README.md) | Fictional SOC training scenario |
 | [Network diagnostics and packet inspection](network-diagnostics/README.md) | Guided exercises |
 
 ## Tools and environments
