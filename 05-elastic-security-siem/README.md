@@ -1,24 +1,26 @@
-# Lab 005 — Elastic Security SIEM: Kali Linux Log Collection and Triage
+# Lab 005 — Elastic Security SIEM Setup and Cron Investigation
 
 **Date:** December 22, 2026  
-**Environment:** Kali Linux 2026.3 (VMware Workstation Pro), Elastic Security Cloud (trial), Elastic Agent 9.6.0  
-**Type:** Hands-on home lab using logs from my own VM, not a production SOC
+**Environment:** Kali Linux 2026.3 in VMware Workstation Pro; Elastic Security Cloud trial; Elastic Agent 9.6.0  
+**Scope:** Home lab using my own VM. Not a production SOC incident.
 
 ## Goal
 
-Get real Linux logs into a SIEM and use the evidence to investigate routine scheduled activity and possible authentication failures.
+Connect Kali to a working SIEM, verify Linux logs are being collected, and investigate a scheduled command found in those logs.
 
-## Setup and collection
+## Setting up Elastic Security
 
-I created an Elastic Security cloud project and enrolled an Elastic Agent on my Kali Linux VM. Fleet showed the agent as **Healthy**.
+I created an Elastic Security cloud project, configured the System integration, and installed Elastic Agent on my Kali VM. Fleet reported the agent as **Healthy**.
 
-At first, Discover only returned Elastic Agent telemetry. I checked the System integration policy and found that the default Journald input condition did not appear to match my Kali setup. I changed the Journald condition to `${host.platform} == "linux"`, with the Linux authentication and syslog streams enabled.
+When I first opened Discover, the results were mostly Elastic Agent health and status logs. I used an ES|QL query to group the available events by dataset and confirmed that I was not yet seeing Linux authentication and syslog events.
 
-After saving the policy, Discover showed both `system.auth` and `system.syslog` events. I verified this rather than assuming that a Healthy agent meant the security logs were collecting.
+I checked the System integration's Journald settings. For this Kali-only policy, changing the input condition to `${host.platform} == "linux"` allowed the Linux auth and syslog inputs to run. After saving the policy, Discover began showing both `system.auth` and `system.syslog` records.
 
-## Searches used
+**What I learned:** A Healthy agent means it is reporting to Fleet, but it does not guarantee that the security datasets I want are arriving.
 
-**Check which datasets are arriving:**
+## ES|QL used
+
+Count records by dataset:
 
 ```esql
 FROM logs-*
@@ -26,17 +28,7 @@ FROM logs-*
 | SORT event_count DESC
 ```
 
-**Review authentication messages:**
-
-```esql
-FROM logs-*
-| WHERE data_stream.dataset == "system.auth"
-| KEEP @timestamp, message, event.action
-| SORT @timestamp DESC
-| LIMIT 20
-```
-
-**Find cron-related log messages:**
+Find cron-related events:
 
 ```esql
 FROM logs-*
@@ -47,61 +39,39 @@ FROM logs-*
 | LIMIT 30
 ```
 
-**Look for possible failed authentication messages:**
+## Investigation — Hourly cron activity
 
-```esql
-FROM logs-*
-| WHERE data_stream.dataset == "system.auth"
-| WHERE message LIKE "*fail*" OR message LIKE "*Failed*"
-| KEEP @timestamp, host.name, message
-| SORT @timestamp DESC
-| LIMIT 20
-```
-
-## Investigation A — Hourly cron activity
-
-In the collected logs, I identified this scheduled command running as root:
+The logs included this root-level scheduled command:
 
 ```text
 (root) CMD (cd / && run-parts --report /etc/cron.hourly)
 ```
 
-My first assessment was that it looked like a normal automated maintenance task. I checked what scripts the job would execute rather than assuming root activity meant malicious activity.
+I interpreted it as an automated command and checked what would actually run from the hourly cron directory instead of treating the root account as proof of a compromise.
 
-On Kali, I ran:
+In Kali I ran:
 
 ```bash
 sudo run-parts --test /etc/cron.hourly
 ls -la /etc/cron.hourly
 ```
 
-The test command returned no eligible scripts. The directory listing showed a non-executable `.placeholder` file and no executable hourly scripts.
+The test returned no eligible scripts. The directory listing showed only a non-executable `.placeholder` file and the normal directory entries.
 
-**Disposition:** Likely benign scheduled maintenance. I did not find evidence of a malicious command in this specific job. I did not need to escalate based on what I observed.
+**Finding:** The command is consistent with routine hourly cron maintenance, and there were no eligible executable scripts in `/etc/cron.hourly` when I checked.
 
-## Investigation B — Authentication search results
-
-I searched the `system.auth` dataset for messages containing `fail` or `Failed`. The search returned two events from host `kali` on December 22, 2026:
-
-| Local log time | Message |
-|---|---|
-| 19:25:35.016 | `pam_unix(xfce4-screensaver:account): setuid failed: Operation not permitted` |
-| 18:48:54.415 | `pam_unix(xfce4-screensaver:account): setuid failed: Operation not permitted` |
-
-Both events involved the XFCE screensaver's PAM account check. The word `failed` appeared in the message, but it referred to a `setuid` permission-related operation. The messages did **not** state that a password was incorrect or prove an unauthorized login attempt.
-
-**Disposition:** Likely benign screensaver/PAM permission-related errors. Not confirmed failed logins or a security incident. Additional troubleshooting would be needed if the screen lock were not working correctly.
+**Disposition:** Likely benign. I did not see evidence that this particular scheduled command executed malicious code. No escalation was indicated by these results alone.
 
 ## What I learned
 
-- A Healthy endpoint agent doesn't automatically prove the right logs are being collected.
-- I can use ES|QL to search, filter, sort, and group real SIEM events.
-- Repeated privileged activity can be normal, but I should check the actual command before deciding.
-- A text search for `fail` can return application or permission errors that aren't failed logins.
-- My conclusions need to match the evidence, including when the correct result is **no confirmed threat**.
+- Identify the dataset before interpreting the logs.
+- Use ES|QL to filter and sort actual collected events.
+- A scheduled root session is not automatically suspicious.
+- Check which command ran and what files it could execute.
+- Support the final classification with evidence rather than assumptions.
 
-## Evidence and limits
+## Evidence and limitations
 
-These were real results from my own Kali VM and Elastic Security trial. The screenshots were reviewed during the lab but are **not uploaded to this repository yet**. Any future screenshots or command lines must be checked for enrollment tokens, cloud URLs, and other credentials before publishing.
+I reviewed the real SIEM results and Kali terminal output during this session. Screenshots have **not yet been added to this repository**. I did not find malware, compromise a system, or examine a corporate environment.
 
-I did not find evidence of a compromised machine, execute malware, or investigate a production environment. Separate hypothetical SOC scenarios are documented elsewhere in this portfolio.
+A separate investigation of XFCE screensaver/PAM messages from the same session is documented in [Lab 006](../06-elastic-auth-event-review/README.md).
