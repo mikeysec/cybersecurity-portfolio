@@ -12,7 +12,8 @@ I am learning security operations through a VMware home lab using Windows and Ka
 | [002 - Windows event log analysis](02-windows-event-log-analysis/README.md) | Reviewed successful Windows logon events and compared service logon versus workstation unlock. |
 | [003 - PowerShell Base64 encoding and safe decoding](03-powershell-investigation/README.md) | Encoded and decoded my own harmless `Get-Date` command without executing the decoded text. |
 | [004 - Wireshark DNS packet capture](04-wireshark-dns-analysis/README.md) | Captured live DNS A/AAAA queries and responses, inspected the returned addresses, TTL and response timing. |
-| [005 - Elastic Security SIEM: Kali Linux logs](05-elastic-security-siem/README.md) | Enrolled a Kali VM in Elastic, fixed Journald collection, and investigated an hourly cron task and two screensaver/PAM errors in real logs. |
+| [005 - Elastic Security SIEM and cron analysis](05-elastic-security-siem/README.md) | Connected Kali to Elastic, fixed Journald collection, and investigated a normal hourly cron job. |
+| [006 - Linux PAM authentication log review](06-elastic-auth-event-review/README.md) | Investigated two XFCE screensaver `setuid failed` errors in Elastic; confirmed they did not prove failed logins. |
 
 ## Separate practice and simulated investigations
 
@@ -36,7 +37,7 @@ I have helped administer online communities, review moderation and command logs,
 
 ## Evidence and scope
 
-Five guided hands-on lab reports are included. The lab work was performed in my own environment; the reports do not claim a breach, detected malware, or production security experience. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
+Six guided hands-on lab reports are included. The lab work was performed in my own environment; the reports do not claim a breach, detected malware, or production security experience. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
 
 ## Next steps
 
