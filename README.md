@@ -12,6 +12,7 @@ I am learning security operations through a VMware home lab using Windows and Ka
 | [002 - Windows event log analysis](02-windows-event-log-analysis/README.md) | Reviewed successful Windows logon events and compared service logon versus workstation unlock. |
 | [003 - PowerShell Base64 encoding and safe decoding](03-powershell-investigation/README.md) | Encoded and decoded my own harmless `Get-Date` command without executing the decoded text. |
 | [004 - Wireshark DNS packet capture](04-wireshark-dns-analysis/README.md) | Captured live DNS A/AAAA queries and responses, inspected the returned addresses, TTL and response timing. |
+| [005 - Elastic Security SIEM: Kali Linux logs](05-elastic-security-siem/README.md) | Enrolled a Kali VM in Elastic, fixed Journald collection, and investigated an hourly cron task and two screensaver/PAM errors in real logs. |
 
 ## Separate practice and simulated investigations
 
@@ -25,9 +26,9 @@ These are **not real customer security incidents** and were not performed in a p
 
 ## Tools and environments
 
-- **Hands-on:** VMware Workstation Pro, Windows PowerShell, Windows Event Viewer, Kali Linux, Linux `journalctl`, Wireshark, `nslookup`, basic network diagnostics.
+- **Hands-on:** VMware Workstation Pro, Windows PowerShell, Windows Event Viewer, Kali Linux, Linux `journalctl`, Elastic Security Cloud SIEM, Elastic Agent/Fleet, ES|QL, Wireshark, `nslookup`, basic network diagnostics.
 - **Additional learning/practice:** Nmap, TCP/UDP, DNS, DHCP, IP addressing, logon events and process relationships.
-- **Not yet claimed as hands-on:** SIEM deployment or production EDR work. These are next areas of study.
+- **Not yet claimed as hands-on:** Production SOC or EDR work. My Elastic SIEM work was performed in my own lab.
 
 ## Transferable experience
 
@@ -35,8 +36,8 @@ I have helped administer online communities, review moderation and command logs,
 
 ## Evidence and scope
 
-Four guided hands-on lab reports are included. The lab work was performed in my own environment; the reports do not claim a breach, detected malware, or production security experience. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
+Five guided hands-on lab reports are included. The lab work was performed in my own environment; the reports do not claim a breach, detected malware, or production security experience. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
 
 ## Next steps
 
-Add redacted original screenshots and, where available, packet captures; then continue with SIEM log collection and independent alert investigations.
+Add redacted original screenshots and, where available, packet captures; then practice deeper SIEM investigations, detection rules, and case documentation.
