@@ -15,6 +15,12 @@ I am learning security operations through a VMware home lab using Windows and Ka
 | [005 - Elastic Security SIEM and cron analysis](05-elastic-security-siem/README.md) | Connected Kali to Elastic, fixed Journald collection, and investigated a normal hourly cron job. |
 | [006 - Linux PAM authentication log review](06-elastic-auth-event-review/README.md) | Investigated two XFCE screensaver `setuid failed` errors in Elastic; confirmed they did not prove failed logins. |
 
+## Real-world incident response
+
+| Incident | What I worked on | Status |
+|---|---|---|
+| [IR-001 - Personal workstation compromise](incident-response/001-personal-workstation-compromise/README.md) | Network isolation, endpoint malware detection, account containment and Windows recovery. | Post-reset verification in progress |
+
 ## Separate practice and simulated investigations
 
 These are **not real customer security incidents** and were not performed in a professional SOC.
@@ -37,7 +43,7 @@ I have helped administer online communities, review moderation and command logs,
 
 ## Evidence and scope
 
-Six guided hands-on lab reports are included. The lab work was performed in my own environment; the reports do not claim a breach, detected malware, or production security experience. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
+Six guided hands-on lab reports and one separate personal incident response report are included. The lab work was performed in my own environment; the lab reports do not claim a breach, detected malware, or production security experience. The real-world report documents observed endpoint detections separately from unverified claims of remote access. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
 
 ## Next steps
 
