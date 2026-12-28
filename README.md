@@ -19,7 +19,7 @@ I am learning security operations through a VMware home lab using Windows and Ka
 
 | Incident | What I worked on | Status |
 |---|---|---|
-| [IR-001 - Personal workstation compromise](incident-response/001-personal-workstation-compromise/README.md) | Network isolation, endpoint malware detection, account containment and Windows recovery. | Post-reset verification in progress |
+| [IR-001 - Personal workstation compromise](incident-response/001-personal-workstation-compromise/README.md) | Network isolation, endpoint malware detection, account containment and Windows recovery. | Post-reset full scan: no threats found |
 
 ## Separate practice and simulated investigations
 
