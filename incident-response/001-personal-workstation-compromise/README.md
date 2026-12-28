@@ -4,7 +4,7 @@
 **Environment:** Personal Windows 11 workstation  
 **Type:** Real-world incident response (guided self-response, not a simulated lab)  
 **Severity assessment:** High  
-**Status:** Windows reset completed; post-recovery verification in progress
+**Status:** Windows reset completed; post-reset full scan reported zero threats
 
 ## Incident summary
 
@@ -32,7 +32,7 @@ I distinguished the observed malware detections from unverified claims of live r
 
 ## Recovery verification
 
-The reset completed, but the post-reset full scan results have not yet been verified. A clean scan would provide additional assurance, not proof that every threat was eliminated. A trusted USB-based clean installation remains preferable for higher-confidence recovery.
+The Windows cloud reset completed successfully. On December 28, 2026, the post-reset Microsoft Defender full scan completed with no threats found, as reported by the workstation owner. This is a reassuring recovery result, not proof that every threat was eliminated. A trusted USB-based clean installation remains preferable for higher-confidence recovery. Account security follow-up and monitoring remain important.
 
 ## Lessons learned
 
