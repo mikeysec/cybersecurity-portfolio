@@ -3,7 +3,7 @@
 **Date:** December 30, 2026  
 **Environment:** Kali Linux VM, VMware Workstation Pro, Elastic Security Cloud, Elastic Agent, Linux System integration  
 **Scope:** Guided detection configuration and a controlled hands-on home-lab test, followed by a simulated Tier 1 analyst investigation.  
-**Status:** Detection created, enabled and validated; alert suppression and tuning are pending.
+**Status:** Detection created, enabled and validated; suppression experiment completed with inconclusive live grouping results.
 
 ## Objective
 
@@ -102,9 +102,28 @@ The reviewed root session preceded the displayed alert times. I did not identify
 - **Reasoning:** The available indicators were consistent with a local authentication failure, potentially represented by two related records. No additional suspicious activity or subsequent successful unauthorized authentication was established in the reviewed telemetry. Alert volume alone is not a sufficient reason for closure.
 - **Reassessment criteria:** Abnormal failure frequency, unexplained successful authentication, unfamiliar remote sources, or other suspicious activity.
 
-## Next iteration — pending validation
+## Detection tuning and validation
 
-Evaluate whether the two alerts are redundant at the source-event level, then test alert suppression or alternative query logic. Compare alert counts before and after tuning and ensure that distinct authentication attempts remain visible. No suppression configuration or improved detection performance is claimed yet.
+I configured alert suppression using `host.name`, `user.name`, and `process.name`, grouped per rule execution. Events missing any suppression field were configured not to be suppressed. These settings were visible in the rule editor.
+
+| Test | Observed result |
+|---|---|
+| Baseline preview | Two results |
+| Preview after configuring suppression and refreshing | One result, as reported during the exercise |
+| New live test after editing the rule | One new Low-severity alert at 12:33:24.260, risk score 21 |
+| Live alert suppression counter | `kibana.alert.suppression.docs_count: 0`, as reported during field inspection |
+
+The preview suggested a reduction in displayed alerts from two to one, but an identical fixed preview time range was not independently verified. The new live alert confirms the detector continued to work. Its suppression counter was zero, so live grouping was **not demonstrated**. A smaller alert count in separate tests is not sufficient evidence of successful suppression.
+
+The new alert showed the host and account `kali`, process `sudo`, and `event.outcome: failure`. Its original message began `pam_unix(sudo:auth): authentication failure`, confirming that the alert was based on an actual authentication failure event from the controlled lab.
+
+### Timestamp verification
+
+The rule preview also exposed `kibana.alert.original_time` values of 12:07:36.177 and 12:07:47.853. These are 11.676 seconds apart, unlike the six-millisecond difference between the original displayed alert timestamps. I did not verify that the preview records corresponded to the same original alerts. This distinction reinforces the need to correlate source-event timestamps and identifiers rather than treating alert creation timestamps as definitive evidence of the underlying sequence.
+
+### Conclusion and future improvement
+
+The lab demonstrated detection creation, live alert generation, triage, troubleshooting, suppression configuration, preview testing and inspection of suppression metadata. Live suppression effectiveness remains unverified. A follow-up experiment would generate multiple matching source events within a single execution window, verify their grouping fields, and compare the suppression counter against the original events. Grouping by host, account and process may combine distinct attempts, so the experimental suppression settings should not be treated as production-ready.
 
 ## Skills demonstrated
 
@@ -112,8 +131,9 @@ Evaluate whether the two alerts are redundant at the source-event level, then te
 - Severity, risk scoring, tactic-level mapping and investigation guidance.
 - Controlled detection testing and ingestion troubleshooting.
 - Alert review, ES|QL queries, event correlation and triage decisions.
+- Alert suppression configuration, preview comparison and validation of suppression metadata.
 - Evidence-based documentation of uncertainty and limitations.
 
 ## Evidence and limitations
 
-The lab used genuine telemetry and alerts from a personally controlled environment. The two alert results were visible in the Elastic Alerts page and the additional findings were reported during the investigation. Original screenshots and exported rule definitions have not yet been attached to this public report. Exact original event messages, process IDs, and source event identifiers were not retained in the written report. The exercise was guided, and no production SOC experience, real compromise, or complete brute-force detection capability is claimed.
+The lab used genuine telemetry and alerts from a personally controlled environment. The two alert results were visible in the Elastic Alerts page and the additional findings were reported during the investigation. Original screenshots and exported rule definitions have not yet been attached to this public report. Exact original messages for the first two alerts, process IDs, and source-event identifiers were not retained in the written report. The final test's authentication failure message was reviewed; its suppression counter was reported as zero. The exercise was guided, and no production SOC experience, real compromise, or complete brute-force detection capability is claimed.
