@@ -15,6 +15,7 @@ I am learning security operations through a VMware home lab using Windows and Ka
 | [005 - Elastic Security SIEM and cron analysis](05-elastic-security-siem/README.md) | Connected Kali to Elastic, fixed Journald collection, and investigated a normal hourly cron job. |
 | [006 - Linux PAM authentication log review](06-elastic-auth-event-review/README.md) | Investigated two XFCE screensaver `setuid failed` errors in Elastic; confirmed they did not prove failed logins. |
 | [007 - Authentication event correlation and triage](07-authentication-event-correlation/README.md) | Correlated keyring and screensaver records, evaluated escalation criteria, and documented a likely benign disposition with evidence limitations. |
+| [008 - Custom SIEM detection engineering and alert triage](08-custom-siem-detection/README.md) | Built a KQL rule, validated two automated alerts, investigated sudo events, and documented a low-risk disposition. Detection tuning pending. |
 
 ## Real-world incident response
 
@@ -34,7 +35,7 @@ These are **not real customer security incidents** and were not performed in a p
 
 ## Tools and environments
 
-- **Hands-on:** VMware Workstation Pro, Windows PowerShell, Windows Event Viewer, Kali Linux, Linux `journalctl`, Elastic Security Cloud SIEM, Elastic Agent/Fleet, ES|QL, Wireshark, `nslookup`, basic network diagnostics.
+- **Hands-on:** VMware Workstation Pro, Windows PowerShell, Windows Event Viewer, Kali Linux, Linux `journalctl`, Elastic Security Cloud SIEM, Elastic Agent/Fleet, ES|QL, KQL, custom Elastic detection rules and alert triage, Wireshark, `nslookup`, basic network diagnostics.
 - **Additional learning/practice:** Nmap, TCP/UDP, DNS, DHCP, IP addressing, logon events and process relationships.
 - **Not yet claimed as hands-on:** Production SOC or EDR work. My Elastic SIEM work was performed in my own lab.
 
@@ -44,8 +45,8 @@ I have helped administer online communities, review moderation and command logs,
 
 ## Evidence and scope
 
-Seven guided hands-on lab reports and one separate personal incident response report are included. The lab work was performed in my own environment; the lab reports do not claim a breach, detected malware, or production security experience. The real-world report documents observed endpoint detections separately from unverified claims of remote access. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
+Eight guided hands-on lab reports and one separate personal incident response report are included. The lab work was performed in my own environment; the lab reports do not claim a breach, detected malware, or production security experience. The real-world report documents observed endpoint detections separately from unverified claims of remote access. Screenshots from the exercises exist in my learning records but **have not yet been attached to these GitHub reports**. The summaries distinguish observed results from training discussion and simulation.
 
 ## Next steps
 
-Add redacted original screenshots and, where available, packet captures; then practice deeper SIEM investigations, detection rules, and case documentation.
+Add redacted original screenshots and, where available, packet captures; then validate detection tuning, expand SIEM investigations, and practice case documentation.
